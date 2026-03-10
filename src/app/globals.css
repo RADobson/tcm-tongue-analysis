@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+@layer base {
+  body {
+    @apply bg-tcm-bg text-tcm-text antialiased;
+  }
+
+  * {
+    @apply border-tcm-border;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-tcm-accent hover:bg-tcm-accent-dark text-tcm-bg font-medium
+           px-6 py-3 rounded-xl transition-all duration-200
+           active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-tcm-surface hover:bg-tcm-border text-tcm-text font-medium
+           px-6 py-3 rounded-xl border border-tcm-border transition-all duration-200
+           active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .card {
+    @apply bg-tcm-surface border border-tcm-border rounded-2xl p-6;
+  }
+
+  .input-field {
+    @apply w-full bg-tcm-bg border border-tcm-border rounded-xl px-4 py-3
+           text-tcm-text placeholder:text-tcm-muted
+           focus:outline-none focus:ring-2 focus:ring-tcm-accent/50 focus:border-tcm-accent
+           transition-all duration-200;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-tcm-text-dim mb-2;
+  }
+}
+
+/* Camera viewfinder */
+.camera-viewfinder {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.camera-viewfinder video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Tongue diagram hover effects */
+.tongue-region {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.tongue-region:hover {
+  filter: brightness(1.2);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141414;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #404040;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #525252;
+}
+
+/* Analysis loading animation */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(212, 165, 116, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(212, 165, 116, 0.4);
+  }
+}
+
+.analyzing-pulse {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
